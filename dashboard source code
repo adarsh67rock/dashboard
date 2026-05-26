@@ -1,0 +1,2487 @@
+from tkinter import *
+from tkinter import messagebox, ttk
+import turtle
+import random
+
+
+
+root=Tk()
+
+root.title("MINI DESKTOP DASHBOARD")
+root.geometry("900x600")
+root.configure(bg="#d9b3ff")
+root.resizable(0,0)
+
+
+
+main_frame=Frame(
+    root,
+    bg="#d9b3ff"
+)
+
+main_frame.pack(
+    fill="both",
+    expand=True
+)
+
+
+
+def clear_frame():
+
+    for widget in main_frame.winfo_children():
+
+        widget.destroy()
+
+
+
+def dashboard():
+
+    clear_frame()
+
+
+
+    title=Label(
+        main_frame,
+        text="MINI DESKTOP DASHBOARD",
+        font=("Arial",24,"bold"),
+        bg="#d9b3ff",
+        fg="purple4"
+    )
+
+    title.pack(pady=20)
+
+
+
+    sub=Label(
+        main_frame,
+        text="Select Any Application",
+        font=("Arial",12),
+        bg="#d9b3ff",
+        fg="black"
+    )
+
+    sub.pack(pady=5)
+
+
+
+    button_frame=Frame(
+        main_frame,
+        bg="#d9b3ff"
+    )
+
+    button_frame.pack(pady=30)
+
+
+
+    Button(
+        button_frame,
+        text="Calculator",
+        font=("Arial",12,"bold"),
+        width=20,
+        height=4,
+        bg="#99ccff",
+        command=calculator
+    ).grid(row=0,column=0,padx=15,pady=15)
+
+    Button(
+        button_frame,
+        text="Secret Diary",
+        font=("Arial",12,"bold"),
+        width=20,
+        height=4,
+        bg="#b3ffcc",
+        command=secret_diary
+    ).grid(row=0,column=1,padx=15,pady=15)
+
+
+
+    Button(
+        button_frame,
+        text="Game",
+        font=("Arial",12,"bold"),
+        width=20,
+        height=4,
+        bg="#ffb3d9",
+        command=game
+    ).grid(row=1,column=0,padx=15,pady=15)
+
+    Button(
+        button_frame,
+        text="Clock",
+        font=("Arial",12,"bold"),
+        width=20,
+        height=4,
+        bg="#ffff99",
+        command=clock
+    ).grid(row=1,column=1,padx=15,pady=15)
+
+
+
+    Button(
+        button_frame,
+        text="To-Do List",
+        font=("Arial",12,"bold"),
+        width=20,
+        height=4,
+        bg="#ffcc99",
+        command=todo
+    ).grid(row=2,column=0,padx=15,pady=15)
+
+    Button(
+        button_frame,
+        text="Password Generator",
+        font=("Arial",12,"bold"),
+        width=20,
+        height=4,
+        bg="#ccffff",
+        command=password_generator
+    ).grid(row=2,column=1,padx=15,pady=15)
+
+
+
+    Button(
+        button_frame,
+        text="Unit Converter",
+        font=("Arial",12,"bold"),
+        width=20,
+        height=4,
+        bg="#e6ccff",
+        command=converter
+    ).grid(row=3,column=0,padx=15,pady=15)
+
+    Button(
+        button_frame,
+        text="Exit",
+        font=("Arial",12,"bold"),
+        width=20,
+        height=4,
+        bg="#ff6666",
+        command=root.destroy
+    ).grid(row=3,column=1,padx=15,pady=15)
+
+
+
+# Replace these with your actual codes
+
+from tkinter import *
+import math
+
+def calculator():
+
+    clear_frame()
+
+    first_num=second_num=operator=None
+
+    def digit_display(number):
+
+        current=result["text"]
+
+        new=current+str(number)
+
+        result.configure(text=new)
+
+    def clear():
+
+        result.configure(text="")
+
+    def operat(op):
+
+        nonlocal first_num,second_num,operator
+
+        first_num=float(result["text"])
+
+        operator=op
+
+        result.config(text="")
+
+    def equal():
+
+        nonlocal first_num,second_num,operator
+
+        if result["text"]=='':
+
+            second_num=0
+
+        else:
+
+            second_num=float(result["text"])
+
+        if operator=="+":
+
+            result.config(text=str(first_num+second_num))
+
+        elif operator=="-":
+
+            result.config(text=str(first_num-second_num))
+
+        elif operator=="*":
+
+            result.config(text=str(first_num*second_num))
+
+        elif operator=="√":
+
+            result.config(text=str(math.sqrt(first_num)))
+
+        elif operator=="1/n":
+
+            result.config(text=str(1/first_num))
+
+        elif operator=="/":
+
+            if second_num==0:
+
+                result.config(text="error")
+
+            else:
+
+                result.config(text=str(first_num/second_num))
+
+        elif operator=="%":
+
+            if second_num==0:
+
+                result.config(text="error")
+
+            else:
+
+                result.config(text=str(first_num % second_num))
+
+        elif operator=="x²":
+
+            result.config(text=str(first_num**2))
+
+        elif operator=="eⁿ":
+
+            result.config(text=str(2.718**first_num))
+
+        elif operator=="xʸ":
+
+            result.config(text=str(first_num**second_num))
+
+        elif operator=="log":
+
+            result.config(text=str(math.log10(first_num)))
+
+        elif operator=="ln":
+
+            result.config(text=str(math.log(first_num)))
+
+        elif operator=="sin-1":
+
+            result.config(text=str(math.degrees(math.asin(first_num))))
+
+        elif operator=="cos-1":
+
+            result.config(text=str(math.degrees(math.acos(first_num))))
+
+        elif operator=="tan-1":
+
+            result.config(text=str(math.degrees(math.atan(first_num))))
+
+        elif operator=="sin":
+
+            result.config(text=str(math.sin(math.radians(first_num))))
+
+        elif operator=="cos":
+
+            result.config(text=str(math.cos(math.radians(first_num))))
+
+        elif operator=="tan":
+
+            result.config(text=str(math.tan(math.radians(first_num))))
+
+    result=Label(
+        main_frame,
+        text="",
+        fg="maroon1",
+        bg="plum1"
+    )
+
+    result.grid(
+        pady=(30,20),
+        columnspan=5,
+        sticky='w'
+    )
+
+    result.configure(
+        font=("caliber",20,"bold")
+    )
+
+    but7=Button(
+        main_frame,
+        text="7",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(7)
+    )
+
+    but7.grid(row=1,column=2)
+
+    but7.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but8=Button(
+        main_frame,
+        text="8",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(8)
+    )
+
+    but8.grid(row=1,column=3)
+
+    but8.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but9=Button(
+        main_frame,
+        text="9",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(9)
+    )
+
+    but9.grid(row=1,column=4)
+
+    but9.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butplu=Button(
+        main_frame,
+        text="+",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("+")
+    )
+
+    butplu.grid(row=1,column=5)
+
+    butplu.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but5=Button(
+        main_frame,
+        text="5",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(5)
+    )
+
+    but5.grid(row=2,column=3)
+
+    but5.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but6=Button(
+        main_frame,
+        text="6",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(6)
+    )
+
+    but6.grid(row=2,column=4)
+
+    but6.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but4=Button(
+        main_frame,
+        text="4",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(4)
+    )
+
+    but4.grid(row=2,column=2)
+
+    but4.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butmin=Button(
+        main_frame,
+        text="-",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("-")
+    )
+
+    butmin.grid(row=2,column=5)
+
+    butmin.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but1=Button(
+        main_frame,
+        text="1",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(1)
+    )
+
+    but1.grid(row=3,column=2)
+
+    but1.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but2=Button(
+        main_frame,
+        text="2",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(2)
+    )
+
+    but2.grid(row=3,column=3)
+
+    but2.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but3=Button(
+        main_frame,
+        text="3",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(3)
+    )
+
+    but3.grid(row=3,column=4)
+
+    but3.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butmul=Button(
+        main_frame,
+        text="*",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("*")
+    )
+
+    butmul.grid(row=3,column=5)
+
+    butmul.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    but0=Button(
+        main_frame,
+        text="0",
+        fg="white",
+        bg="grey38",
+        command=lambda: digit_display(0)
+    )
+
+    but0.grid(row=4,column=3)
+
+    but0.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butc=Button(
+        main_frame,
+        text="C",
+        fg="white",
+        bg="orchid2",
+        command=lambda: clear()
+    )
+
+    butc.grid(row=4,column=6)
+
+    butc.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butequ=Button(
+        main_frame,
+        text="=",
+        fg="white",
+        bg="orchid1",
+        command=lambda: equal()
+    )
+
+    butequ.grid(row=4,column=7)
+
+    butequ.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butdiv=Button(
+        main_frame,
+        text="/",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("/")
+    )
+
+    butdiv.grid(row=4,column=5)
+
+    butdiv.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butmod=Button(
+        main_frame,
+        text="%",
+        fg="white",
+        bg="orchid3",
+        command=lambda: operat("%")
+    )
+
+    butmod.grid(row=4,column=4)
+
+    butmod.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butsqrt=Button(
+        main_frame,
+        text="√",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("√")
+    )
+
+    butsqrt.grid(row=1,column=1)
+
+    butsqrt.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butdeno=Button(
+        main_frame,
+        text="1/n",
+        fg="white",
+        bg="orchid2",
+        command=lambda: operat("1/n")
+    )
+
+    butdeno.grid(row=4,column=0)
+
+    butdeno.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butexp=Button(
+        main_frame,
+        text="eⁿ",
+        fg="white",
+        bg="orchid2",
+        command=lambda: operat("eⁿ")
+    )
+
+    butexp.grid(row=3,column=0)
+
+    butexp.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butxkiy=Button(
+        main_frame,
+        text="xʸ",
+        fg="white",
+        bg="orchid2",
+        command=lambda: operat("xʸ")
+    )
+
+    butxkiy.grid(row=1,column=0)
+
+    butxkiy.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butxka2=Button(
+        main_frame,
+        text="x²",
+        fg="white",
+        bg="orchid2",
+        command=lambda: operat("x²")
+    )
+
+    butxka2.grid(row=2,column=0)
+
+    butxka2.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    bute=Button(
+        main_frame,
+        text="e",
+        fg="white",
+        bg="orchid1",
+        command=lambda: digit_display(2.71828)
+    )
+
+    bute.grid(row=4,column=1)
+
+    bute.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butlog=Button(
+        main_frame,
+        text="log",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("log")
+    )
+
+    butlog.grid(row=2,column=1)
+
+    butlog.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butln=Button(
+        main_frame,
+        text="ln",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("ln")
+    )
+
+    butln.grid(row=3,column=1)
+
+    butln.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butpoint=Button(
+        main_frame,
+        text=".",
+        fg="white",
+        bg="orchid3",
+        command=lambda: digit_display(".")
+    )
+
+    butpoint.grid(row=4,column=2)
+
+    butpoint.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butsin=Button(
+        main_frame,
+        text="sin",
+        fg="white",
+        bg="orchid2",
+        command=lambda: operat("sin")
+    )
+
+    butsin.grid(row=1,column=6)
+
+    butsin.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butsin1=Button(
+        main_frame,
+        text="sin-1",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("sin-1")
+    )
+
+    butsin1.grid(row=1,column=7)
+
+    butsin1.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butcos=Button(
+        main_frame,
+        text="cos",
+        fg="white",
+        bg="orchid2",
+        command=lambda: operat("cos")
+    )
+
+    butcos.grid(row=2,column=6)
+
+    butcos.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    butcos1=Button(
+        main_frame,
+        text="cos-1",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("cos-1")
+    )
+
+    butcos1.grid(row=2,column=7)
+
+    butcos1.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    buttan=Button(
+        main_frame,
+        text="tan",
+        fg="white",
+        bg="orchid2",
+        command=lambda: operat("tan")
+    )
+
+    buttan.grid(row=3,column=6)
+
+    buttan.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    buttan1=Button(
+        main_frame,
+        text="tan-1",
+        fg="white",
+        bg="orchid1",
+        command=lambda: operat("tan-1")
+    )
+
+    buttan1.grid(row=3,column=7)
+
+    buttan1.configure(
+        width=6,
+        height=3,
+        font=("calibre",9,"bold")
+    )
+
+    back_btn=Button(
+        main_frame,
+        text="Back to Dashboard",
+        command=dashboard
+    )
+
+    back_btn.grid(row=5,column=3,pady=10)
+
+import tkinter as tk
+from tkinter import messagebox, simpledialog
+import turtle
+import random
+import os
+
+def secret_diary():
+
+    clear_frame()
+
+    class SecretDiaryApp:
+
+        def __init__(self, root):
+
+            self.root = root
+
+            self.root.configure(bg="#121225") 
+
+            self.diary_folder = "my_secret_notes"
+
+            if not os.path.exists(self.diary_folder):
+
+                os.makedirs(self.diary_folder)
+
+            self.current_open_file = None
+
+            if not self.ask_password():
+
+                return
+
+            self.setup_background()
+
+            self.create_sidebar()
+
+            self.create_editor()
+
+            self.reload_diary_list()
+
+        def ask_password(self):
+
+            secret_key = "cute123" 
+
+            user_input = simpledialog.askstring(
+                "Password Locked",
+                "Enter your Secret Key:",
+                show="*"
+            )
+
+            if user_input == secret_key:
+
+                return True
+
+            else:
+
+                messagebox.showerror(
+                    "Error",
+                    "Wrong password! Keep out! ❌"
+                )
+
+                dashboard()
+
+                return False
+
+        def setup_background(self):
+
+            self.bg_canvas = tk.Canvas(
+                self.root,
+                width=900,
+                height=650,
+                highlightthickness=0
+            )
+
+            self.bg_canvas.place(
+                x=0,
+                y=0,
+                relwidth=1,
+                relheight=1
+            )
+
+            t_screen = turtle.TurtleScreen(self.bg_canvas)
+
+            t_screen.bgcolor("#121225") 
+
+            t = turtle.RawTurtle(t_screen)
+
+            t.speed(0)
+
+            t.hideturtle()
+
+            bright_colors = [
+                "#FF007F",
+                "#FFEA00",
+                "#00F5FF",
+                "#7FFF00",
+                "#FF00FF"
+            ]
+
+            for _ in range(12):
+
+                t.penup()
+
+                t.goto(
+                    random.randint(-420, 420),
+                    random.randint(-300, 300)
+                )
+
+                t.pendown()
+
+                t.color(random.choice(bright_colors))
+
+                t.begin_fill()
+
+                size = random.randint(10, 22)
+
+                for _ in range(4):
+
+                    t.forward(size)
+
+                    t.left(90)
+
+                    t.forward(size)
+
+                    t.right(90)
+
+                    t.forward(size)
+
+                    t.right(90)
+
+                t.end_fill()
+
+        def create_sidebar(self):
+
+            sidebar = tk.Frame(
+                self.root,
+                bg="#1F1D36",
+                bd=4,
+                relief="ridge",
+                highlightbackground="#FF007F"
+            )
+
+            sidebar.place(
+                x=20,
+                y=20,
+                width=220,
+                height=610
+            )
+
+            icon_lbl = tk.Label(
+                sidebar,
+                text="🔑(👁️__👁️)🔑",
+                font=("Courier New", 16, "bold"),
+                bg="#1F1D36",
+                fg="#00F5FF"
+            )
+
+            icon_lbl.pack(pady=(15, 2))
+
+            brand_lbl = tk.Label(
+                sidebar,
+                text="SECRET VAULT",
+                font=("Comic Sans MS", 14, "bold"),
+                bg="#1F1D36",
+                fg="#FF007F"
+            )
+
+            brand_lbl.pack(pady=(0, 20))
+
+            list_header = tk.Label(
+                sidebar,
+                text="📜 My Notes:",
+                font=("Comic Sans MS", 11, "bold"),
+                bg="#1F1D36",
+                fg="white"
+            )
+
+            list_header.pack(anchor="w", padx=15)
+
+            self.files_listbox = tk.Listbox(
+                sidebar,
+                font=("Courier New", 11, "bold"),
+                bg="#3D3B54",
+                fg="#00F5FF",
+                selectbackground="#FF007F",
+                selectforeground="white",
+                bd=3,
+                relief="groove"
+            )
+
+            self.files_listbox.pack(
+                fill="both",
+                expand=True,
+                padx=15,
+                pady=5
+            )
+
+            open_btn = tk.Button(
+                sidebar,
+                text="📖 Read Note",
+                font=("Comic Sans MS", 11, "bold"),
+                bg="#FF007F",
+                fg="white",
+                bd=3,
+                relief="raised",
+                activebackground="#FF00FF",
+                command=self.load_selected_file
+            )
+
+            open_btn.pack(
+                fill="x",
+                padx=15,
+                pady=(10, 20)
+            )
+
+        def create_editor(self):
+
+            self.desk_panel = tk.Frame(
+                self.root,
+                bg="#1F1D36",
+                bd=4,
+                relief="ridge",
+                highlightbackground="#00F5FF"
+            )
+
+            self.desk_panel.place(
+                x=260,
+                y=20,
+                width=620,
+                height=610
+            )
+
+            self.status_lbl = tk.Label(
+                self.desk_panel,
+                text="📝 Writing a new entry...",
+                font=("Comic Sans MS", 14, "bold"),
+                bg="#1F1D36",
+                fg="white"
+            )
+
+            self.status_lbl.pack(pady=10)
+
+            title_frame = tk.Frame(
+                self.desk_panel,
+                bg="#1F1D36"
+            )
+
+            title_frame.pack(
+                fill="x",
+                padx=20,
+                pady=5
+            )
+
+            tk.Label(
+                title_frame,
+                text="Title:",
+                font=("Comic Sans MS", 11, "bold"),
+                bg="#1F1D36",
+                fg="#00F5FF"
+            ).pack(side="left")
+
+            self.title_entry = tk.Entry(
+                title_frame,
+                font=("Courier New", 13, "bold"),
+                bg="#3D3B54",
+                fg="white",
+                bd=2,
+                relief="groove",
+                insertbackground="white"
+            )
+
+            self.title_entry.pack(
+                side="left",
+                fill="x",
+                expand=True,
+                padx=(10, 0)
+            )
+
+            self.text_area = tk.Text(
+                self.desk_panel,
+                font=("Courier New", 12),
+                bg="#121225",
+                fg="#7FFF00",
+                bd=3,
+                relief="sunken",
+                wrap="word",
+                insertbackground="#7FFF00",
+                highlightthickness=0
+            )
+
+            self.text_area.pack(
+                fill="both",
+                expand=True,
+                padx=20,
+                pady=15
+            )
+
+            actions_row = tk.Frame(
+                self.desk_panel,
+                bg="#1F1D36"
+            )
+
+            actions_row.pack(
+                fill="x",
+                padx=20,
+                pady=(0, 20)
+            )
+
+            new_btn = tk.Button(
+                actions_row,
+                text="✨ New Page",
+                font=("Comic Sans MS", 10, "bold"),
+                bg="#3D3B54",
+                fg="#00F5FF",
+                bd=3,
+                relief="raised",
+                command=self.clear_workspace
+            )
+
+            new_btn.pack(
+                side="left",
+                padx=4,
+                expand=True,
+                fill="x"
+            )
+
+            save_btn = tk.Button(
+                actions_row,
+                text="💾 Save",
+                font=("Comic Sans MS", 10, "bold"),
+                bg="#00F5FF",
+                fg="black",
+                bd=3,
+                relief="raised",
+                command=self.save_note
+            )
+
+            save_btn.pack(
+                side="left",
+                padx=4,
+                expand=True,
+                fill="x"
+            )
+
+            delete_btn = tk.Button(
+                actions_row,
+                text="🗑 Delete",
+                font=("Comic Sans MS", 10, "bold"),
+                bg="#FF007F",
+                fg="white",
+                bd=3,
+                relief="raised",
+                command=self.delete_note
+            )
+
+            delete_btn.pack(
+                side="left",
+                padx=4,
+                expand=True,
+                fill="x"
+            )
+
+            back_btn = tk.Button(
+                actions_row,
+                text="⬅ Dashboard",
+                font=("Comic Sans MS", 10, "bold"),
+                bg="tomato",
+                fg="white",
+                bd=3,
+                relief="raised",
+                command=dashboard
+            )
+
+            back_btn.pack(
+                side="left",
+                padx=4,
+                expand=True,
+                fill="x"
+            )
+
+        def reload_diary_list(self):
+
+            self.files_listbox.delete(0, tk.END)
+
+            files = os.listdir(self.diary_folder)
+
+            for file in files:
+
+                self.files_listbox.insert(
+                    tk.END,
+                    file
+                )
+
+        def clear_workspace(self):
+
+            self.current_open_file = None
+
+            self.title_entry.delete(0, tk.END)
+
+            self.text_area.delete("1.0", tk.END)
+
+            self.status_lbl.config(
+                text="📝 Writing a new entry..."
+            )
+
+        def save_note(self):
+
+            title = self.title_entry.get().strip()
+
+            content = self.text_area.get("1.0", tk.END).strip()
+
+            if not title or not content:
+
+                messagebox.showwarning(
+                    "Warning",
+                    "Title aur content dono likho!"
+                )
+
+                return
+
+            file_path = os.path.join(
+                self.diary_folder,
+                f"{title}.txt"
+            )
+
+            with open(file_path, "w", encoding="utf-8") as file:
+
+                file.write(content)
+
+            self.current_open_file = file_path
+
+            self.reload_diary_list()
+
+            self.status_lbl.config(
+                text=f"✅ Saved: {title}"
+            )
+
+        def load_selected_file(self):
+
+            try:
+
+                selected = self.files_listbox.curselection()[0]
+
+                file_name = self.files_listbox.get(selected)
+
+                file_path = os.path.join(
+                    self.diary_folder,
+                    file_name
+                )
+
+                with open(file_path, "r", encoding="utf-8") as file:
+
+                    content = file.read()
+
+                self.current_open_file = file_path
+
+                self.title_entry.delete(0, tk.END)
+
+                self.title_entry.insert(
+                    0,
+                    file_name.replace(".txt","")
+                )
+
+                self.text_area.delete("1.0", tk.END)
+
+                self.text_area.insert(
+                    tk.END,
+                    content
+                )
+
+                self.status_lbl.config(
+                    text=f"📖 Opened: {file_name}"
+                )
+
+            except:
+
+                messagebox.showwarning(
+                    "Warning",
+                    "Please select a file first!"
+                )
+
+        def delete_note(self):
+
+            if self.current_open_file:
+
+                os.remove(self.current_open_file)
+
+                self.clear_workspace()
+
+                self.reload_diary_list()
+
+                messagebox.showinfo(
+                    "Deleted",
+                    "Note deleted successfully!"
+                )
+
+            else:
+
+                messagebox.showwarning(
+                    "Warning",
+                    "No file selected!"
+                )
+
+    app = SecretDiaryApp(main_frame)
+
+from tkinter import *
+import math
+
+def converter():
+
+    clear_frame()
+
+    my_frame = Frame(main_frame, bg="lightblue")
+
+    option="""select your option from below
+        1: for kilometer to meter
+        2: for kg to gram
+        3: celsius to fahrenheit
+    """
+
+    def clear_converter_frame():
+
+        for widget in my_frame.winfo_children():
+
+            widget.destroy()
+
+    def con_kilometer():
+
+        clear_converter_frame()
+
+        my_frame.pack(pady=10)
+
+        lab1=Label(
+            my_frame,
+            text="enter the distance in kilometer"
+        )
+
+        lab1.pack(pady=(2,2))
+
+        inp=Entry(my_frame)
+
+        inp.pack(pady=(2,2))
+
+        def convert():
+
+            temp=float(inp.get())*1000
+
+            lab2=Label(
+                my_frame,
+                text=f"your distance in meter is: {temp} m"
+            )
+
+            lab2.pack(pady=(2,2))
+
+        but1=Button(
+            my_frame,
+            text="press to convert",
+            command=convert
+        )
+
+        but1.pack(pady=(2,2))
+
+    def con_kg():
+
+        clear_converter_frame()
+
+        my_frame.pack(pady=10)
+
+        lab1=Label(
+            my_frame,
+            text="enter the weight in kilogram"
+        )
+
+        lab1.pack(pady=(2,2))
+
+        inp=Entry(my_frame)
+
+        inp.pack(pady=(2,2))
+
+        def convert():
+
+            temp=float(inp.get())*1000
+
+            lab2=Label(
+                my_frame,
+                text=f"your weight in gram is: {temp} g"
+            )
+
+            lab2.pack(pady=(2,2))
+
+        but1=Button(
+            my_frame,
+            text="press to convert",
+            command=convert
+        )
+
+        but1.pack(pady=(2,2))
+
+    def con_temp():
+
+        clear_converter_frame()
+
+        my_frame.pack(pady=10)
+
+        lab1=Label(
+            my_frame,
+            text="enter the temperature in celsius"
+        )
+
+        lab1.pack(pady=(2,2))
+
+        inp=Entry(my_frame)
+
+        inp.pack(pady=(2,2))
+
+        def convert():
+
+            temp=(float(inp.get()) * 9/5) + 32
+
+            lab2=Label(
+                my_frame,
+                text=f"your temperature in fahrenheit is: {temp} f"
+            )
+
+            lab2.pack(pady=(2,2))
+
+        but1=Button(
+            my_frame,
+            text="press to convert",
+            command=convert
+        )
+
+        but1.pack(pady=(2,2))
+
+    def select(sel):
+
+        if sel=="1":
+
+            con_kilometer()
+
+        elif sel=="2":
+
+            con_kg()
+
+        elif sel=="3":
+
+            con_temp()
+
+        else:
+
+            clear_converter_frame()
+
+            my_frame.pack(pady=10)
+
+            lab1=Label(
+                my_frame,
+                text="bad selection",
+                fg="red"
+            )
+
+            lab1.pack(pady=(2,2))
+
+    op=Label(
+        main_frame,
+        text=option,
+        fg="magenta2",
+    )
+
+    op.pack(pady=(10,2))
+
+    inp=Entry(main_frame)
+
+    inp.pack(pady=(2,2))
+
+    but1=Button(
+        main_frame,
+        text="click to select",
+        command=lambda : select(inp.get())
+    )
+
+    but1.pack(pady=(2,2))
+
+    back_btn=Button(
+        main_frame,
+        text="Back to Dashboard",
+        command=dashboard
+    )
+
+    back_btn.pack(pady=10)
+
+import tkinter as tk
+from datetime import datetime 
+from time import strftime
+
+def clock():
+
+    clear_frame()
+
+    main_frame.configure(bg="black")
+
+    label = tk.Label(
+        main_frame,
+        font=("Verdana" ,29, "bold"),
+        fg="red",
+        bg="black"
+    )
+
+    label.pack(pady=20)
+
+    def update_clock():
+
+        realworld_time = datetime.now().strftime("%H:%M:%S %p")
+
+        label.configure(text=realworld_time)
+
+        main_frame.after(1000,update_clock)
+
+    update_clock()
+
+    back_btn=tk.Button(
+        main_frame,
+        text="Back to Dashboard",
+        command=dashboard
+    )
+
+    back_btn.pack(pady=10)
+
+def todo():
+
+    clear_frame()
+
+    class CuteTodoApp:
+
+        def __init__(self, root):
+
+            self.root = root
+
+            self.root.configure(bg="#FFF5E4") 
+
+            self.tasks = {
+                "Today": ["Water the plants", "Read 5 pages"],
+                "Tomorrow": ["Buy fresh fruit"],
+                "This Week": ["Finish the painting project"]
+            }
+
+            self.current_view = "Today"
+
+            self.stars_earned = 0
+
+            self.setup_turtle_bg()
+
+            self.create_navigation_sidebar()
+
+            self.create_main_dashboard()
+
+            self.refresh_task_display()
+
+        def setup_turtle_bg(self):
+
+            self.bg_canvas = tk.Canvas(
+                self.root,
+                width=850,
+                height=650,
+                highlightthickness=0
+            )
+
+            self.bg_canvas.place(
+                x=0,
+                y=0,
+                relwidth=1,
+                relheight=1
+            )
+
+            self.t_screen = turtle.TurtleScreen(self.bg_canvas)
+
+            self.t_screen.bgcolor("#FFE3E1")       
+
+            t = turtle.RawTurtle(self.t_screen)
+
+            t.speed(0)
+
+            t.hideturtle()
+
+            colors = [
+                "#FF9494",
+                "#FFD1D1",
+                "#FFF5E4",
+                "#FFE3E1",
+                "#B1E1FF"
+            ]
+
+            for _ in range(15):
+
+                t.penup()
+
+                t.goto(
+                    random.randint(-400, 400),
+                    random.randint(-300, 300)
+                )
+
+                t.pendown()
+
+                t.color(random.choice(colors))
+
+                t.begin_fill()
+
+                size = random.randint(15, 40)
+
+                for _ in range(4):
+
+                    t.forward(size)
+
+                    t.right(90)
+
+                t.end_fill()
+
+        def create_navigation_sidebar(self):
+
+            sidebar = tk.Frame(
+                self.root,
+                bg="#FF9494",
+                bd=0,
+                highlightthickness=0
+            )
+
+            sidebar.place(
+                x=20,
+                y=20,
+                width=180,
+                height=610
+            )
+
+            title_icon = tk.Label(
+                sidebar,
+                text="(📢•ᵕ•📢)",
+                font=("Courier New", 18, "bold"),
+                bg="#FF9494",
+                fg="white"
+            )
+
+            title_icon.pack(pady=(20, 5))
+
+            title_lbl = tk.Label(
+                sidebar,
+                text="DOODLE DO",
+                font=("Comic Sans MS", 16, "bold"),
+                bg="#FF9494",
+                fg="white"
+            )
+
+            title_lbl.pack(pady=(0, 30))
+
+            self.btn_today = tk.Button(
+                sidebar,
+                text="☀️ Today",
+                font=("Comic Sans MS", 12, "bold"), 
+                bg="#FFE3E1",
+                fg="#614124",
+                activebackground="#FFD1D1",
+                bd=3,
+                relief="ridge",
+                command=lambda: self.switch_view("Today")
+            )
+
+            self.btn_today.pack(
+                fill="x",
+                padx=15,
+                pady=10
+            )
+
+            self.btn_tomorrow = tk.Button(
+                sidebar,
+                text="🌙 Tomorrow",
+                font=("Comic Sans MS", 12, "bold"), 
+                bg="#FFE3E1",
+                fg="#614124",
+                activebackground="#FFD1D1",
+                bd=3,
+                relief="ridge",
+                command=lambda: self.switch_view("Tomorrow")
+            )
+
+            self.btn_tomorrow.pack(
+                fill="x",
+                padx=15,
+                pady=10
+            )
+
+            self.btn_week = tk.Button(
+                sidebar,
+                text="📅 This Week",
+                font=("Comic Sans MS", 12, "bold"), 
+                bg="#FFE3E1",
+                fg="#614124",
+                activebackground="#FFD1D1",
+                bd=3,
+                relief="ridge",
+                command=lambda: self.switch_view("This Week")
+            )
+
+            self.btn_week.pack(
+                fill="x",
+                padx=15,
+                pady=10
+            )
+
+            self.reward_box = tk.Label(
+                sidebar,
+                text="🏆 AWARDS 🏆\n⭐ 0 Stars",
+                font=("Comic Sans MS", 11, "bold"),
+                bg="#FFF5E4",
+                fg="#FF9494",
+                bd=4,
+                relief="groove",
+                height=4
+            )
+
+            self.reward_box.pack(
+                side="bottom",
+                fill="x",
+                padx=15,
+                pady=30
+            )
+
+        def create_main_dashboard(self):
+
+            self.main_panel = tk.Frame(
+                self.root,
+                bg="#FFF5E4",
+                bd=4,
+                relief="ridge",
+                highlightbackground="#FFD1D1"
+            )
+
+            self.main_panel.place(
+                x=220,
+                y=20,
+                width=610,
+                height=610
+            )
+
+            self.header_lbl = tk.Label(
+                self.main_panel,
+                text="Tasks for Today (★ω★)",
+                font=("Comic Sans MS", 18, "bold"), 
+                bg="#FFF5E4",
+                fg="#614124"
+            )
+
+            self.header_lbl.pack(pady=15)
+
+            list_frame = tk.Frame(
+                self.main_panel,
+                bg="#FFF5E4"
+            )
+
+            list_frame.pack(
+                fill="both",
+                expand=True,
+                padx=20,
+                pady=10
+            )
+
+            self.task_listbox = tk.Listbox(
+                list_frame,
+                font=("Courier New", 13, "bold"),
+                bg="#FFE3E1", 
+                fg="#614124",
+                selectbackground="#FF9494",
+                selectforeground="white",
+                bd=3,
+                relief="sunken",
+                highlightthickness=0
+            )
+
+            self.task_listbox.pack(
+                side="left",
+                fill="both",
+                expand=True
+            )
+
+            scrollbar = tk.Scrollbar(
+                list_frame,
+                orient="vertical",
+                command=self.task_listbox.yview
+            )
+
+            scrollbar.pack(
+                side="right",
+                fill="y"
+            )
+
+            self.task_listbox.config(
+                yscrollcommand=scrollbar.set
+            )
+
+            input_frame = tk.LabelFrame(
+                self.main_panel,
+                text="Pencil In A New Task",
+                font=("Comic Sans MS", 10, "bold"),
+                bg="#FFF5E4",
+                fg="#FF9494",
+                bd=2,
+                relief="groove"
+            )
+
+            input_frame.pack(
+                fill="x",
+                padx=20,
+                pady=15
+            )
+
+            self.task_entry = tk.Entry(
+                input_frame,
+                font=("Courier New", 12),
+                bg="white",
+                bd=2,
+                relief="groove"
+            )
+
+            self.task_entry.pack(
+                side="left",
+                fill="x",
+                expand=True,
+                padx=10,
+                pady=10
+            )
+
+            self.task_entry.insert(0, "Write your task here...")
+
+            self.task_entry.bind(
+                "<FocusIn>",
+                lambda args:
+                self.task_entry.delete(0, 'end')
+                if self.task_entry.get() == "Write your task here..."
+                else None
+            )
+
+            self.reminder_entry = tk.Entry(
+                input_frame,
+                font=("Courier New", 11),
+                bg="white",
+                bd=2,
+                width=12,
+                relief="groove"
+            )
+
+            self.reminder_entry.pack(
+                side="left",
+                padx=5,
+                pady=10
+            )
+
+            self.reminder_entry.insert(0, "Time?")
+
+            self.reminder_entry.bind(
+                "<FocusIn>",
+                lambda args:
+                self.reminder_entry.delete(0, 'end')
+                if self.reminder_entry.get() == "Time?"
+                else None
+            )
+
+            btn_frame = tk.Frame(
+                self.main_panel,
+                bg="#FFF5E4"
+            )
+
+            btn_frame.pack(
+                fill="x",
+                padx=20,
+                pady=(0, 20)
+            )
+
+            add_btn = tk.Button(
+                btn_frame,
+                text="Add Task",
+                font=("Comic Sans MS", 11, "bold"),
+                bg="#B1E1FF",
+                fg="#2C5E7A",
+                bd=3,
+                relief="raised",
+                command=self.add_task
+            )
+
+            add_btn.pack(
+                side="left",
+                padx=5,
+                expand=True,
+                fill="x"
+            )
+
+            done_btn = tk.Button(
+                btn_frame,
+                text="✅ Mark Done",
+                font=("Comic Sans MS", 11, "bold"),
+                bg="#D0F4DE",
+                fg="#2B6B42",
+                bd=3,
+                relief="raised",
+                command=self.complete_task
+            )
+
+            done_btn.pack(
+                side="left",
+                padx=5,
+                expand=True,
+                fill="x"
+            )
+
+            remove_btn = tk.Button(
+                btn_frame,
+                text="🗑️ Erase Task",
+                font=("Comic Sans MS", 11, "bold"),
+                bg="#FFD1D1",
+                fg="#7A2C2C",
+                bd=3,
+                relief="raised",
+                command=self.remove_task
+            )
+
+            remove_btn.pack(
+                side="left",
+                padx=5,
+                expand=True,
+                fill="x"
+            )
+
+            back_btn = tk.Button(
+                self.main_panel,
+                text="Back to Dashboard",
+                font=("Arial",12,"bold"),
+                bg="tomato",
+                command=dashboard
+            )
+
+            back_btn.pack(pady=10)
+
+        def switch_view(self, view_name):
+
+            self.current_view = view_name
+
+            emojis = {
+                "Today": "(★ω★)",
+                "Tomorrow": "(•🏼•)✧",
+                "This Week": "(🌱◡🌱)"
+            }
+
+            self.header_lbl.config(
+                text=f"{view_name} {emojis[view_name]}"
+            )
+
+            self.refresh_task_display()
+
+        def refresh_task_display(self):
+
+            self.task_listbox.delete(0, tk.END)
+
+            for task in self.tasks[self.current_view]:
+
+                self.task_listbox.insert(
+                    tk.END,
+                    f"  {task}"
+                )
+
+        def add_task(self):
+
+            task_text = self.task_entry.get().strip()
+
+            time_text = self.reminder_entry.get().strip()
+
+            if not task_text or task_text == "Write your task here...":
+
+                messagebox.showwarning(
+                    "Oopsie!",
+                    "Please write a task first!"
+                )
+
+                return
+
+            if time_text and time_text != "Time?":
+
+                task_text = f"{task_text} [{time_text}]"
+
+            self.tasks[self.current_view].append(task_text)
+
+            self.refresh_task_display()
+
+            self.task_entry.delete(0, tk.END)
+
+            self.reminder_entry.delete(0, tk.END)
+
+        def remove_task(self):
+
+            try:
+
+                selected_idx = self.task_listbox.curselection()[0]
+
+                self.tasks[self.current_view].pop(selected_idx)
+
+                self.refresh_task_display()
+
+            except IndexError:
+
+                messagebox.showwarning(
+                    "Hold on!",
+                    "Pick a task from the list to erase!"
+                )
+
+        def complete_task(self):
+
+            try:
+
+                selected_idx = self.task_listbox.curselection()[0]
+
+                completed_task = self.tasks[self.current_view].pop(selected_idx)
+
+                self.refresh_task_display() 
+
+                self.stars_earned += 1
+
+                self.reward_box.config(
+                    text=f"🏆 AWARDS 🏆\n⭐ {self.stars_earned} Stars"
+                )
+
+                awards = [
+                    "🍦 Virtual Ice Cream Cone!",
+                    "🧸 Fluffy Teddy Bear!",
+                    "🎨 Shiny Rainbow Badge!",
+                    "🍰 Slice of Digital Cake!"
+                ]
+
+                current_award = random.choice(awards)
+
+                messagebox.showinfo(
+                    "YAY!",
+                    f"Task Completed:\n\"{completed_task.strip()}\"\n\nYou earned 1 Star & a {current_award}"
+                )
+
+            except IndexError:
+
+                messagebox.showwarning(
+                    "Hold on!",
+                    "Select which task you finished first!"
+                )
+
+    app = CuteTodoApp(main_frame)
+
+import random
+import string
+import tkinter as tk
+from tkinter import messagebox
+
+def password_generator():
+
+    clear_frame()
+
+    def generate_password():
+
+        length = entry.get()
+
+        if length.isdigit():
+
+            length = int(length)
+
+            if length < 4:
+
+                messagebox.showwarning(
+                    "Warning",
+                    "Password length kam se kam 4 rakho"
+                )
+
+            else:
+
+                all_characters = (
+                    string.ascii_letters +
+                    string.digits
+                )
+
+                password = ''.join(
+                    random.choice(all_characters)
+                    for i in range(length)
+                )
+
+                result_label.config(
+                    text=f"Generated Password:\n{password}"
+                )
+
+        else:
+
+            messagebox.showerror(
+                "Error",
+                "Valid number enter karo"
+            )
+
+    heading = tk.Label(
+        main_frame,
+        text="Password Generator",
+        font=("Arial", 16)
+    )
+
+    heading.pack(pady=10)
+
+    entry = tk.Entry(
+        main_frame,
+        font=("Arial", 14)
+    )
+
+    entry.pack(pady=10)
+
+    generate_btn = tk.Button(
+        main_frame,
+        text="Generate Password",
+        command=generate_password
+    )
+
+    generate_btn.pack(pady=10)
+
+    result_label = tk.Label(
+        main_frame,
+        text="",
+        font=("Arial", 12)
+    )
+
+    result_label.pack(pady=20)
+
+    back_btn = tk.Button(
+        main_frame,
+        text="Back to Dashboard",
+        command=dashboard
+    )
+
+    back_btn.pack(pady=10)
+from tkinter import *
+import math
+
+def converter():
+
+    clear_frame()
+
+    my_frame = Frame(main_frame, bg="lightblue")
+
+    option="""select your option from below
+        1: for kilometer to meter
+        2: for kg to gram
+        3: celsius to fahrenheit
+    """
+
+    def clear_converter_frame():
+
+        for widget in my_frame.winfo_children():
+
+            widget.destroy()
+
+    def con_kilometer():
+
+        clear_converter_frame()
+
+        my_frame.pack(pady=10)
+
+        lab1=Label(
+            my_frame,
+            text="enter the distance in kilometer"
+        )
+
+        lab1.pack(pady=(2,2))
+
+        inp=Entry(my_frame)
+
+        inp.pack(pady=(2,2))
+
+        def convert():
+
+            temp=float(inp.get())*1000
+
+            lab2=Label(
+                my_frame,
+                text=f"your distance in meter is: {temp} m"
+            )
+
+            lab2.pack(pady=(2,2))
+
+        but1=Button(
+            my_frame,
+            text="press to convert",
+            command=convert
+        )
+
+        but1.pack(pady=(2,2))
+
+    def con_kg():
+
+        clear_converter_frame()
+
+        my_frame.pack(pady=10)
+
+        lab1=Label(
+            my_frame,
+            text="enter the weight in kilogram"
+        )
+
+        lab1.pack(pady=(2,2))
+
+        inp=Entry(my_frame)
+
+        inp.pack(pady=(2,2))
+
+        def convert():
+
+            temp=float(inp.get())*1000
+
+            lab2=Label(
+                my_frame,
+                text=f"your weight in gram is: {temp} g"
+            )
+
+            lab2.pack(pady=(2,2))
+
+        but1=Button(
+            my_frame,
+            text="press to convert",
+            command=convert
+        )
+
+        but1.pack(pady=(2,2))
+
+    def con_temp():
+
+        clear_converter_frame()
+
+        my_frame.pack(pady=10)
+
+        lab1=Label(
+            my_frame,
+            text="enter the temperature in celsius"
+        )
+
+        lab1.pack(pady=(2,2))
+
+        inp=Entry(my_frame)
+
+        inp.pack(pady=(2,2))
+
+        def convert():
+
+            temp=(float(inp.get()) * 9/5) + 32
+
+            lab2=Label(
+                my_frame,
+                text=f"your temperature in fahrenheit is: {temp} f"
+            )
+
+            lab2.pack(pady=(2,2))
+
+        but1=Button(
+            my_frame,
+            text="press to convert",
+            command=convert
+        )
+
+        but1.pack(pady=(2,2))
+
+    def select(sel):
+
+        if sel=="1":
+
+            con_kilometer()
+
+        elif sel=="2":
+
+            con_kg()
+
+        elif sel=="3":
+
+            con_temp()
+
+        else:
+
+            clear_converter_frame()
+
+            my_frame.pack(pady=10)
+
+            lab1=Label(
+                my_frame,
+                text="bad selection",
+                fg="red"
+            )
+
+            lab1.pack(pady=(2,2))
+
+    op=Label(
+        main_frame,
+        text=option,
+        fg="magenta2",
+    )
+
+    op.pack(pady=(10,2))
+
+    inp=Entry(main_frame)
+
+    inp.pack(pady=(2,2))
+
+    but1=Button(
+        main_frame,
+        text="click to select",
+        command=lambda : select(inp.get())
+    )
+
+    but1.pack(pady=(2,2))
+
+    back_btn=Button(
+        main_frame,
+        text="Back to Dashboard",
+        command=dashboard
+    )
+
+    back_btn.pack(pady=10)
+import turtle as t
+import random 
+
+def game():
+
+    clear_frame()
+
+    canvas=Canvas(
+        main_frame,
+        width=600,
+        height=600
+    )
+
+    canvas.pack(pady=10)
+
+    display=t.TurtleScreen(canvas)
+
+    display.bgcolor("cyan")
+
+    score_display=t.RawTurtle(display)
+
+    score_display.hideturtle()
+
+    score_display.penup()
+
+    score_display.goto(-250,250)
+
+    score_display.write(
+        "score:0",
+        font=("arial",16,"bold")
+    )
+
+    # making player over turtle as arrow key
+
+    player=t.RawTurtle(display)
+
+    player.shape("square")
+
+    player.color("blue")
+
+    player.penup()
+
+    player.goto(0,-250)
+
+    food=t.RawTurtle(display)
+
+    food.shape("circle")
+
+    food.color("red")
+
+    food.penup()
+
+    food.goto(
+        random.randint(-250,250),
+        250
+    )
+
+    # function for moving left
+
+    def left():
+
+        x=player.xcor()
+
+        x-=30
+
+        if x<-260:
+
+            x=-260
+
+        player.setx(x)
+
+    # function for moving right
+
+    def right():
+
+        x=player.xcor()
+
+        x+=30
+
+        if x>260:
+
+            x=260
+
+        player.setx(x)
+
+    display.listen()
+
+    display.onkeypress(left,"Left")
+
+    display.onkeypress(right,"Right")
+
+    score=0
+
+    def move_food():
+
+        nonlocal score
+
+        y=food.ycor()
+
+        y-=3
+
+        food.sety(y)
+
+        if player.distance(food)<40:
+
+            score+=1
+
+            score_display.clear()
+
+            score_display.write(
+                f"score : {score}",
+                font=("Arial",20,"bold")
+            )
+
+            food.goto(
+                random.randint(-250,250),
+                250
+            )
+
+        if food.ycor() < -300:
+
+            food.goto(
+                random.randint(-250,250),
+                250
+            )
+
+        display.ontimer(move_food,20)
+
+    move_food()
+
+    back_btn=Button(
+        main_frame,
+        text="Back to Dashboard",
+        command=dashboard
+    )
+
+    back_btn.pack(pady=10)
+
+
+
+dashboard()
+
+root.mainloop()
